@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Kiran 💖</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family: Arial, sans-serif;
+  height:100vh;
+  overflow:hidden;
+  background:black;
+  color:white;
+}
+
+.section{
+  position:absolute;
+  width:100%;
+  height:100%;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+}
+
+.active{display:flex;}
+
+.card{
+  background:rgba(255,255,255,0.95);
+  color:#ff4d6d;
+  padding:40px;
+  border-radius:20px;
+}
+
+button{
+  padding:12px 30px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  margin:10px;
+}
+
+#yes{
+  background:#ff4d6d;
+  color:white;
+}
+
+#no{
+  background:#ccc;
+  position:absolute;
+  transition:all 0.15s ease;
+}
+
+.letter{
+  max-width:700px;
+  font-size:20px;
+  line-height:1.6;
+  padding:30px;
+}
+
+video{
+  position:absolute;
+  bottom:20px;
+  right:20px;
+  width:180px;
+  border-radius:15px;
+}
+
+.heart-btn{
+  font-size:50px;
+  cursor:pointer;
+  animation:pulse 1.5s infinite;
+  margin-top:20px;
+}
+
+@keyframes pulse{
+  50%{transform:scale(1.2);}
+}
+
+/* FIXED IMAGE DISPLAY */
+.bg{
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-color:#000;
+}
+
+.overlay{
+  background:rgba(0,0,0,0.65);
+  width:100%;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+}
+
+.back{
+  background:white;
+  color:#ff4d6d;
+}
+
+.heart{
+  position:fixed;
+  bottom:-20px;
+  color:#ff4d6d;
+  animation:float 6s linear infinite;
+  opacity:0.7;
+}
+
+@keyframes float{
+  100%{transform:translateY(-110vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- QUESTION -->
+<div class="section active" id="q">
+  <div class="card">
+    <h1>Hi Kiran 💖</h1>
+    <p>Will you be my Valentine?</p>
+    <button id="yes" onclick="show('letter')">YES 💘</button>
+    <button id="no" onmouseover="moveNo()" ontouchstart="moveNo()">NO 🙅‍♂️</button>
+  </div>
+</div>
+
+<!-- LETTER -->
+<div class="section" id="letter">
+  <div class="letter" id="text"></div>
+  <video src="videos/kiran.mp4" autoplay muted loop></video>
+  <div class="heart-btn" onclick="show('gifts')">❤️<br><small>Click me</small></div>
+</div>
+
+<!-- GIFTS -->
+<div class="section" id="gifts">
+  <h1>I planned these for us 🎁</h1>
+  <button onclick="openGift('beach')">🌊 Beach</button>
+  <button onclick="openGift('cafe')">☕ Cafe</button>
+  <button onclick="openGift('miya')">🍗 Miya Kebabs</button>
+</div>
+
+<!-- GIFT VIEW -->
+<div class="section bg" id="giftView">
+  <div class="overlay">
+    <h1 id="giftText"></h1>
+    <button class="back" onclick="backFromGift()">← Back</button>
+  </div>
+</div>
+
+<!-- FINAL -->
+<div class="section" id="final">
+  <h1>And after everything…</h1>
+  <h1>I love you Kiran ❤️</h1>
+</div>
+
+<script>
+/* LETTER TEXT */
+const letterText = `Dear Kiran ❤️
+
+Hi babe…
+First of all I want you to know
+you are the peace of my heart.
+
+I really love you.
+Thank you God ne tujhe mere paas bheja hai.
+I’m so glad to have a girlfriend like you.
+
+Thank you for giving me everything —
+your love your time your care.
+
+Babieeee…
+I love youuuuuu 💖`;
+
+let i=0;
+function typeLetter(){
+  if(i < letterText.length){
+    text.innerHTML += letterText.charAt(i++);
+    setTimeout(typeLetter,40);
+  }
+}
+
+/* NAVIGATION */
+function show(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(id==="letter"){ text.innerHTML=""; i=0; typeLetter(); }
+}
+
+/* ANNOYING NO BUTTON 😈 */
+const noBtn=document.getElementById("no");
+const yesBtn=document.getElementById("yes");
+
+const noTexts=[
+  "Nice try 😜",
+  "Nopeee 💀",
+  "Think again 😏",
+  "You sure? 👀",
+  "Haha no 😈",
+  "Caught you 😆"
+];
+
+function moveNo(){
+  noBtn.innerText=noTexts[Math.floor(Math.random()*noTexts.length)];
+  noBtn.style.left=Math.random()*(window.innerWidth-150)+"px";
+  noBtn.style.top=Math.random()*(window.innerHeight-100)+"px";
+  noBtn.style.transform=`scale(${0.6+Math.random()})`;
+
+  if(Math.random()<0.25){
+    const r=yesBtn.getBoundingClientRect();
+    noBtn.style.left=r.left+"px";
+    noBtn.style.top=r.top+"px";
+  }
+}
+
+/* GIFTS */
+const photos={
+  beach:["images/beach1.jpg","images/beach2.jpg"],
+  cafe:["images/cafe1.jpg","images/cafe2.jpg"],
+  miya:["images/mia1.jpg","images/mia2.jpg"]
+};
+
+let opened={beach:false,cafe:false,miya:false};
+let slide;
+
+function openGift(type){
+  opened[type]=true;
+  show("giftView");
+
+  giftText.innerText=
+    type==="beach"?"Salty air sunsets & you 🌊":
+    type==="cafe"?"Coffee talks & us ☕":
+    "Because Miya Kebabs = happiness 🍗";
+
+  let j=0;
+  clearInterval(slide);
+  giftView.style.backgroundImage=`url(${photos[type][0]})`;
+
+  slide=setInterval(()=>{
+    j=(j+1)%photos[type].length;
+    giftView.style.backgroundImage=`url(${photos[type][j]})`;
+  },3000);
+}
+
+function backFromGift(){
+  if(opened.beach && opened.cafe && opened.miya){
+    show("final");
+  }else{
+    show("gifts");
+  }
+}
+
+/* FLOATING HEARTS */
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=15+Math.random()*20+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},400);
+</script>
+
+</body>
+</html>
